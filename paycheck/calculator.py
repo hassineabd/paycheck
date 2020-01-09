@@ -1,6 +1,8 @@
 """Salary calculator -- brut to net."""
 
+# rough estimate, real calc comes later
+GLOBAL_COTISATION_RATE = 0.22
+
 
 def brut_to_net(brut_monthly):
-    # TODO: cotisations + IR
-    return brut_monthly * 0.78
+    return brut_monthly * (1 - GLOBAL_COTISATION_RATE)
