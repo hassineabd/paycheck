@@ -1,6 +1,3 @@
-import sys
-from paycheck.calculator import brut_to_net
+from paycheck.cli import main
 
-if __name__ == "__main__":
-    brut = float(sys.argv[1])
-    print("net:", brut_to_net(brut))
+main()
