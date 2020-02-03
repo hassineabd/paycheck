@@ -1,11 +1,12 @@
 """Cotisations sociales (employee side)."""
 
-# CSG: 9.2% total on brut * 0.9825
-# - 6.8% deductible from imposable
-# - 2.4% non-deductible
+# CSG: 9.2% (6.8% deductible / 2.4% non-deductible) on brut * 0.9825
 CSG_TOTAL_RATE = 0.092
 CSG_DEDUCTIBLE_RATE = 0.068
 CSG_ABATEMENT = 0.9825
+
+# CRDS: 0.5% on the same assiette
+CRDS_RATE = 0.005
 
 
 def _assiette(brut_monthly):
@@ -22,3 +23,7 @@ def csg_deductible(brut_monthly):
 
 def csg_non_deductible(brut_monthly):
     return round(csg_total(brut_monthly) - csg_deductible(brut_monthly), 2)
+
+
+def crds(brut_monthly):
+    return round(_assiette(brut_monthly) * CRDS_RATE, 2)
