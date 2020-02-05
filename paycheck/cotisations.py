@@ -27,3 +27,12 @@ def csg_non_deductible(brut_monthly):
 
 def crds(brut_monthly):
     return round(_assiette(brut_monthly) * CRDS_RATE, 2)
+
+
+# Assurance maladie -- employee side, currently 0% in 2020 for non-cadres
+# (kept here for clarity / future cadre handling)
+MALADIE_RATE_NON_CADRE = 0.0
+
+
+def maladie(brut_monthly):
+    return round(brut_monthly * MALADIE_RATE_NON_CADRE, 2)
