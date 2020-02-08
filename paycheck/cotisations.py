@@ -34,3 +34,12 @@ def crds(brut):
 def maladie(brut, region="default"):
     rate = MALADIE_RATE_ALSACE_MOSELLE if region == "alsace-moselle" else MALADIE_RATE_DEFAULT
     return round(brut * rate, 2)
+
+
+# Cadres pay APEC and additional retraite layers (handled later)
+def is_cadre_extra(brut, is_cadre):
+    """Placeholder for cadre-specific extra cotisations."""
+    if not is_cadre:
+        return 0.0
+    # TODO: APEC, retraite complementaire AGIRC
+    return 0.0
