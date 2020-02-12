@@ -43,3 +43,20 @@ def is_cadre_extra(brut, is_cadre):
         return 0.0
     # TODO: APEC, retraite complementaire AGIRC
     return 0.0
+
+
+# Assurance vieillesse plafonnee: 6.90% on brut up to PMSS
+# Assurance vieillesse deplafonnee: 0.40% on full brut
+PMSS_2020 = 3428
+VIEILLESSE_PLAFONNEE_RATE = 0.069
+VIEILLESSE_DEPLAFONNEE_RATE = 0.004
+
+
+def vieillesse_plafonnee(brut, year=2020):
+    pmss = PMSS_2020  # only 2020 supported for now
+    capped = min(brut, pmss)
+    return round(capped * VIEILLESSE_PLAFONNEE_RATE, 2)
+
+
+def vieillesse_deplafonnee(brut):
+    return round(brut * VIEILLESSE_DEPLAFONNEE_RATE, 2)
