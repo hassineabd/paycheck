@@ -68,3 +68,20 @@ CHOMAGE_RATE = 0.0
 
 def chomage(brut):
     return round(brut * CHOMAGE_RATE, 2)
+
+
+# AGS, retraite complementaire ARRCO -- non-cadre layers
+ARRCO_T1_RATE = 0.0315       # tranche 1 (up to PMSS)
+ARRCO_T2_RATE = 0.0865       # tranche 2 (PMSS to 8 PMSS)
+
+
+def arrco_t1(brut):
+    capped = min(brut, PMSS_2020)
+    return round(capped * ARRCO_T1_RATE, 2)
+
+
+def arrco_t2(brut):
+    if brut <= PMSS_2020:
+        return 0.0
+    t2 = min(brut, 8 * PMSS_2020) - PMSS_2020
+    return round(t2 * ARRCO_T2_RATE, 2)
