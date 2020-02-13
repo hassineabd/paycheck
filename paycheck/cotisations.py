@@ -60,3 +60,11 @@ def vieillesse_plafonnee(brut, year=2020):
 
 def vieillesse_deplafonnee(brut):
     return round(brut * VIEILLESSE_DEPLAFONNEE_RATE, 2)
+
+
+# Assurance chomage: 0% employee in 2019+, but here for completeness
+CHOMAGE_RATE = 0.0
+
+
+def chomage(brut):
+    return round(brut * CHOMAGE_RATE, 2)
