@@ -83,5 +83,5 @@ def arrco_t1(brut):
 def arrco_t2(brut):
     if brut <= PMSS_2020:
         return 0.0
-    t2 = min(brut, 8 * PMSS_2020) - PMSS_2020
+    t2 = max(0, min(brut, 8 * PMSS_2020) - PMSS_2020)
     return round(t2 * ARRCO_T2_RATE, 2)
