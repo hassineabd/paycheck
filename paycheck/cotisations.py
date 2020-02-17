@@ -1,87 +1,45 @@
-"""Cotisations sociales (employee side)."""
+"""Cotisations sociales (employee side) - registry pattern."""
 
-CSG_TOTAL_RATE = 0.092
-CSG_DEDUCTIBLE_RATE = 0.068
-CSG_ABATEMENT = 0.9825
-CRDS_RATE = 0.005
-
-# Maladie: 0% non-cadre en 2020, mais reste due dans certaines régions (Alsace-Moselle 1.5%)
-# pour l'instant on prend que le cas standard
-MALADIE_RATE_DEFAULT = 0.0
-MALADIE_RATE_ALSACE_MOSELLE = 0.015
-
-
-def _assiette_csg(brut_monthly):
-    return brut_monthly * CSG_ABATEMENT
-
-
-def csg_total(brut):
-    return round(_assiette_csg(brut) * CSG_TOTAL_RATE, 2)
-
-
-def csg_deductible(brut):
-    return round(_assiette_csg(brut) * CSG_DEDUCTIBLE_RATE, 2)
-
-
-def csg_non_deductible(brut):
-    return round(csg_total(brut) - csg_deductible(brut), 2)
-
-
-def crds(brut):
-    return round(_assiette_csg(brut) * CRDS_RATE, 2)
-
-
-def maladie(brut, region="default"):
-    rate = MALADIE_RATE_ALSACE_MOSELLE if region == "alsace-moselle" else MALADIE_RATE_DEFAULT
-    return round(brut * rate, 2)
-
-
-# Cadres pay APEC and additional retraite layers (handled later)
-def is_cadre_extra(brut, is_cadre):
-    """Placeholder for cadre-specific extra cotisations."""
-    if not is_cadre:
-        return 0.0
-    # TODO: APEC, retraite complementaire AGIRC
-    return 0.0
-
-
-# Assurance vieillesse plafonnee: 6.90% on brut up to PMSS
-# Assurance vieillesse deplafonnee: 0.40% on full brut
 PMSS_2020 = 3428
-VIEILLESSE_PLAFONNEE_RATE = 0.069
-VIEILLESSE_DEPLAFONNEE_RATE = 0.004
 
 
-def vieillesse_plafonnee(brut, year=2020):
-    pmss = PMSS_2020  # only 2020 supported for now
-    capped = min(brut, pmss)
-    return round(capped * VIEILLESSE_PLAFONNEE_RATE, 2)
+class Cotisation:
+    def __init__(self, name, rate, assiette_func=None, deductible=False):
+        self.name = name
+        self.rate = rate
+        self.assiette_func = assiette_func or (lambda brut: brut)
+        self.deductible = deductible
+
+    def amount(self, brut):
+        return round(self.assiette_func(brut) * self.rate, 2)
 
 
-def vieillesse_deplafonnee(brut):
-    return round(brut * VIEILLESSE_DEPLAFONNEE_RATE, 2)
+def _assiette_csg(brut):
+    return brut * 0.9825
 
 
-# Assurance chomage: 0% employee in 2019+, but here for completeness
-CHOMAGE_RATE = 0.0
+def _capped_pmss(brut):
+    return min(brut, PMSS_2020)
 
 
-def chomage(brut):
-    return round(brut * CHOMAGE_RATE, 2)
+def _t2_pmss(brut):
+    return max(0, min(brut, 8 * PMSS_2020) - PMSS_2020)
 
 
-# AGS, retraite complementaire ARRCO -- non-cadre layers
-ARRCO_T1_RATE = 0.0315       # tranche 1 (up to PMSS)
-ARRCO_T2_RATE = 0.0865       # tranche 2 (PMSS to 8 PMSS)
+REGISTRY = [
+    Cotisation("CSG deductible",     0.068, _assiette_csg, deductible=True),
+    Cotisation("CSG non-deductible", 0.024, _assiette_csg),
+    Cotisation("CRDS",               0.005, _assiette_csg),
+    Cotisation("Vieillesse plafonnee",   0.069, _capped_pmss),
+    Cotisation("Vieillesse deplafonnee", 0.004),
+    Cotisation("ARRCO T1",           0.0315, _capped_pmss),
+    Cotisation("ARRCO T2",           0.0865, _t2_pmss),
+]
 
 
-def arrco_t1(brut):
-    capped = min(brut, PMSS_2020)
-    return round(capped * ARRCO_T1_RATE, 2)
+def total(brut):
+    return round(sum(c.amount(brut) for c in REGISTRY), 2)
 
 
-def arrco_t2(brut):
-    if brut <= PMSS_2020:
-        return 0.0
-    t2 = max(0, min(brut, 8 * PMSS_2020) - PMSS_2020)
-    return round(t2 * ARRCO_T2_RATE, 2)
+def deductible_total(brut):
+    return round(sum(c.amount(brut) for c in REGISTRY if c.deductible), 2)

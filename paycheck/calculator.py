@@ -1,12 +1,11 @@
 """Salary calculator -- brut to net."""
 
+from paycheck import cotisations
 from paycheck.tax_brackets import load
-
-GLOBAL_COTISATION_RATE = 0.22
 
 
 def brut_to_net(brut_monthly):
-    return round(brut_monthly * (1 - GLOBAL_COTISATION_RATE), 2)
+    return round(brut_monthly - cotisations.total(brut_monthly), 2)
 
 
 def ir_yearly(net_imposable_yearly, year=2020):
