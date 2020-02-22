@@ -38,3 +38,10 @@ def test_vieillesse_plafonnee_above_pmss():
 def test_arrco_t2_zero_below_pmss():
     cot = _by_name("ARRCO T2").amount(2500)
     assert cot == 0.0
+
+
+def test_brut_to_net_smoke():
+    from paycheck.calculator import brut_to_net
+    # smoke test: just ensure it returns something < brut and > 0
+    n = brut_to_net(3000)
+    assert 0 < n < 3000
