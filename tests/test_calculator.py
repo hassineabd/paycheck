@@ -27,3 +27,14 @@ def test_csg_total_on_3000_brut():
     csg_d = _by_name("CSG deductible").amount(3000)
     csg_nd = _by_name("CSG non-deductible").amount(3000)
     assert round(csg_d + csg_nd, 2) == 271.21
+
+
+def test_vieillesse_plafonnee_above_pmss():
+    # brut 4000 > PMSS 3428 -> capped on 3428
+    cot = _by_name("Vieillesse plafonnee").amount(4000)
+    assert cot == round(3428 * 0.069, 2)
+
+
+def test_arrco_t2_zero_below_pmss():
+    cot = _by_name("ARRCO T2").amount(2500)
+    assert cot == 0.0
