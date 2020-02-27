@@ -1,0 +1,3 @@
+# runtime: stdlib only for now
+# dev:
+pytest>=5.3
