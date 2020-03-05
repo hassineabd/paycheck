@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fiche de paie</title>
+<style>
+body { font-family: Helvetica, Arial, sans-serif; max-width: 600px; margin: 2em auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px 12px; text-align: left; }
+tr.total { font-weight: bold; border-top: 2px solid #000; }
+td.amount { text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<h1>Fiche de paie</h1>
+<p>Brut mensuel : <strong>{{ brut }} EUR</strong></p>
+<table>
+{% for c in cotisations %}
+<tr><td>{{ c.name }}</td><td class="amount">{{ c.amount }} EUR</td></tr>
+{% endfor %}
+<tr class="total"><td>Total cotisations</td><td class="amount">{{ total }} EUR</td></tr>
+<tr class="total"><td>Net mensuel</td><td class="amount">{{ net }} EUR</td></tr>
+</table>
+</body>
+</html>
