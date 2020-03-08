@@ -19,3 +19,16 @@ def render(brut):
     lines.append("Net mensuel:                {:>15.2f} EUR".format(brut - total))
     lines.append("=" * 55)
     return "\n".join(lines)
+
+
+def render_html(brut):
+    from jinja2 import Environment, FileSystemLoader
+    import os
+    env = Environment(loader=FileSystemLoader(
+        os.path.join(os.path.dirname(__file__), "templates")
+    ))
+    tpl = env.get_template("payslip.html")
+    items = [{"name": c.name, "amount": c.amount(brut)} for c in REGISTRY]
+    total = sum(i["amount"] for i in items)
+    return tpl.render(brut=brut, cotisations=items, total=round(total, 2),
+                      net=round(brut - total, 2))
