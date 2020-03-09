@@ -32,3 +32,10 @@ def render_html(brut):
     total = sum(i["amount"] for i in items)
     return tpl.render(brut=brut, cotisations=items, total=round(total, 2),
                       net=round(brut - total, 2))
+
+
+def render_pdf(brut, output_path):
+    """Render html then convert to PDF via weasyprint."""
+    from weasyprint import HTML
+    html = render_html(brut)
+    HTML(string=html).write_pdf(output_path)
