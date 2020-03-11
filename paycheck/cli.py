@@ -34,3 +34,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# convenience helpers (used by tests)
+def render_text(brut):
+    return payslip.render(brut)
