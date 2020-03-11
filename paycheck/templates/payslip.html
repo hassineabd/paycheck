@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Fiche de paie</title>
 <style>
-body { font-family: Helvetica, Arial, sans-serif; max-width: 600px; margin: 2em auto; }
+body { font-family: "DejaVu Sans", Helvetica, Arial, sans-serif; max-width: 600px; margin: 2em auto; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 8px 12px; text-align: left; }
 tr.total { font-weight: bold; border-top: 2px solid #000; }
@@ -23,3 +23,5 @@ td.amount { text-align: right; font-variant-numeric: tabular-nums; }
 </table>
 </body>
 </html>
+
+<!-- weasyprint needs explicit font fallbacks on linux -->
