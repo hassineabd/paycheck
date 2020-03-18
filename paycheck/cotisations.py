@@ -43,3 +43,17 @@ def total(brut):
 
 def deductible_total(brut):
     return round(sum(c.amount(brut) for c in REGISTRY if c.deductible), 2)
+
+
+# Retraite cadre additional layers (only if cadre)
+# AGIRC-ARRCO T1 already in main registry; cadre adds T2 cadre + APEC
+APEC_RATE = 0.00024  # 0.024% on T1+T2
+CADRE_T2_EXTRA = 0.0  # placeholder
+
+
+def cadre_extras(brut):
+    """Returns list of (name, amount) for cadre-specific cotisations."""
+    apec = round(min(brut, 4 * PMSS_2020) * APEC_RATE, 2)
+    return [
+        ("APEC", apec),
+    ]
