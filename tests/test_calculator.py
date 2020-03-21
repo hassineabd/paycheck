@@ -45,3 +45,10 @@ def test_brut_to_net_smoke():
     # smoke test: just ensure it returns something < brut and > 0
     n = brut_to_net(3000)
     assert 0 < n < 3000
+
+
+def test_cadre_apec_amount():
+    from paycheck.cotisations import cadre_extras
+    extras = dict(cadre_extras(5000))
+    # 5000 * 0.00024 = 1.20
+    assert extras["APEC"] == 1.20
