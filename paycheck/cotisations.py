@@ -34,6 +34,8 @@ REGISTRY = [
     Cotisation("Vieillesse deplafonnee", 0.004),
     Cotisation("ARRCO T1",           0.0315, _capped_pmss),
     Cotisation("ARRCO T2",           0.0865, _t2_pmss),
+    Cotisation("CEG T1",             0.0086, _capped_pmss),
+    Cotisation("CEG T2",             0.0108, _t2_pmss),
 ]
 
 
@@ -57,3 +59,16 @@ def cadre_extras(brut):
     return [
         ("APEC", apec),
     ]
+
+
+# CEG (formerly AGFF) - retraite complementaire layer
+CEG_T1_RATE = 0.0086
+CEG_T2_RATE = 0.0108
+
+
+def ceg_t1(brut):
+    return round(min(brut, PMSS_2020) * CEG_T1_RATE, 2)
+
+
+def ceg_t2(brut):
+    return round(max(0, min(brut, 8 * PMSS_2020) - PMSS_2020) * CEG_T2_RATE, 2)
