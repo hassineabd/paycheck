@@ -8,6 +8,13 @@ def brut_to_net(brut_monthly):
     return round(brut_monthly - cotisations.total(brut_monthly), 2)
 
 
+def with_13th_month(brut_monthly, months_worked=12):
+    """Brut + prorata 13th month based on months_worked / 12."""
+    if months_worked < 0 or months_worked > 12:
+        raise ValueError("months_worked must be in [0, 12]")
+    return round(brut_monthly + brut_monthly * months_worked / 12 / 12 * 12 / 12, 2)
+
+
 def ir_yearly(net_imposable_yearly, year=2020):
     brackets = load(year)["ir_brackets"]
     tax = 0.0
@@ -21,8 +28,3 @@ def ir_yearly(net_imposable_yearly, year=2020):
         tax += (upto - prev) * rate
         prev = upto
     return round(tax, 2)
-
-
-def with_13th_month(brut_monthly):
-    """Adjusts brut for a 13th month bonus (annual brut / 12 + brut/12)."""
-    return brut_monthly * 13 / 12
