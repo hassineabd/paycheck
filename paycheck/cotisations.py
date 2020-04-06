@@ -84,3 +84,9 @@ TICKET_RESTO_EMPLOYER_MAX = 5.55
 def tickets_resto_employer(num_days, ticket_value=TICKET_RESTO_VALUE_2020):
     employer = min(ticket_value * 0.5, TICKET_RESTO_EMPLOYER_MAX)
     return round(employer * num_days, 2)
+
+
+def tickets_resto_employee(num_days, ticket_value=TICKET_RESTO_VALUE_2020):
+    employer = tickets_resto_employer(num_days, ticket_value)
+    total = ticket_value * num_days
+    return round(total - employer, 2)
