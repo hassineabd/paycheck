@@ -72,3 +72,15 @@ def ceg_t1(brut):
 
 def ceg_t2(brut):
     return round(max(0, min(brut, 8 * PMSS_2020) - PMSS_2020) * CEG_T2_RATE, 2)
+
+
+# Tickets restaurant: deducted from brut imposable
+# - employer pays at most 5.55 EUR/day in 2020, capped at 50% of total ticket
+# - employee pays the rest, NOT deductible from imposable
+TICKET_RESTO_VALUE_2020 = 8.50  # typical
+TICKET_RESTO_EMPLOYER_MAX = 5.55
+
+
+def tickets_resto_employer(num_days, ticket_value=TICKET_RESTO_VALUE_2020):
+    employer = min(ticket_value * 0.5, TICKET_RESTO_EMPLOYER_MAX)
+    return round(employer * num_days, 2)
