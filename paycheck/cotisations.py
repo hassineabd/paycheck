@@ -90,3 +90,11 @@ def tickets_resto_employee(num_days, ticket_value=TICKET_RESTO_VALUE_2020):
     employer = tickets_resto_employer(num_days, ticket_value)
     total = ticket_value * num_days
     return round(total - employer, 2)
+
+
+# Mutuelle santé: employer/employee share. Default 50/50.
+MUTUELLE_DEFAULT_MONTHLY = 60.0
+
+
+def mutuelle_employee(monthly_total=MUTUELLE_DEFAULT_MONTHLY, employer_share=0.5):
+    return round(monthly_total * (1 - employer_share), 2)
