@@ -98,3 +98,16 @@ MUTUELLE_DEFAULT_MONTHLY = 60.0
 
 def mutuelle_employee(monthly_total=MUTUELLE_DEFAULT_MONTHLY, employer_share=0.5):
     return round(monthly_total * (1 - employer_share), 2)
+
+
+# Prevoyance (incapacite, deces, invalidite) -- usually only cadres
+PREVOYANCE_T1_RATE_CADRE = 0.0150
+PREVOYANCE_T2_RATE_CADRE = 0.0150
+
+
+def prevoyance(brut, is_cadre):
+    if not is_cadre:
+        return 0.0
+    t1 = min(brut, PMSS_2020) * PREVOYANCE_T1_RATE_CADRE
+    t2 = max(0, min(brut, 4 * PMSS_2020) - PMSS_2020) * PREVOYANCE_T2_RATE_CADRE
+    return round(t1 + t2, 2)
