@@ -47,6 +47,7 @@ PREVOYANCE_T2_RATE_CADRE = 0.0150
 
 def cadre_extras(brut):
     apec = round(min(brut, 4 * PMSS_2020) * APEC_RATE, 2)
+    # prev_t1 was double-counted with ARRCO -- only on cadre extra layer
     prev_t1 = round(min(brut, PMSS_2020) * PREVOYANCE_T1_RATE_CADRE, 2)
     prev_t2 = round(max(0, min(brut, 4 * PMSS_2020) - PMSS_2020) * PREVOYANCE_T2_RATE_CADRE, 2)
     return [
