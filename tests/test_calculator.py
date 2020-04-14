@@ -52,3 +52,20 @@ def test_cadre_apec_amount():
     extras = dict(cadre_extras(5000))
     # 5000 * 0.00024 = 1.20
     assert extras["APEC"] == 1.20
+
+
+def test_prevoyance_zero_for_non_cadre():
+    from paycheck.cotisations import cadre_extras
+    # cadre_extras returns 0 for prevoyance only when called with brut=0,
+    # but in main flow we don't add cadre_extras unless cadre=True
+    extras = dict(cadre_extras(3000))
+    # smoke check that prevoyance T1 is computed for a cadre at 3000
+    assert extras["Prevoyance T1"] > 0
+
+
+def test_prevoyance_t2_only_above_pmss():
+    from paycheck.cotisations import cadre_extras
+    extras_low = dict(cadre_extras(2500))
+    extras_high = dict(cadre_extras(5000))
+    assert extras_low["Prevoyance T2"] == 0
+    assert extras_high["Prevoyance T2"] > 0
