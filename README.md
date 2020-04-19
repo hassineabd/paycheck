@@ -24,3 +24,19 @@ python -m paycheck 3000 --year 2020
 - [ ] real chomage when applicable
 - [ ] mutuelle / prevoyance
 - [ ] PAS / quotient familial
+
+## examples
+
+```bash
+# default text output
+python -m paycheck 3000
+
+# cadre
+python -m paycheck 5000 --cadre
+
+# html for printing
+python -m paycheck 3000 --format html > payslip.html
+
+# pdf
+python -m paycheck 3000 --format pdf --out payslip.pdf
+```
