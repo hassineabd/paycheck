@@ -39,7 +39,7 @@ def to_dict(brut, cadre):
 
 def to_csv(d):
     buf = io.StringIO()
-    w = csv.writer(buf)
+    w = csv.writer(buf, quoting=csv.QUOTE_NONNUMERIC)
     w.writerow(["name", "amount"])
     for c in d["cotisations"]:
         w.writerow([c["name"], c["amount"]])
