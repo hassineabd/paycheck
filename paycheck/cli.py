@@ -1,5 +1,7 @@
 """CLI entry point."""
 import argparse
+import csv
+import io
 import json
 
 from paycheck import payslip
@@ -11,7 +13,7 @@ def parse_args():
     p.add_argument("brut", type=float)
     p.add_argument("--year", type=int, default=2020)
     p.add_argument("--cadre", action="store_true")
-    p.add_argument("--format", choices=["text", "html", "pdf", "json"], default="text")
+    p.add_argument("--format", choices=["text", "html", "pdf", "json", "csv"], default="text")
     p.add_argument("--out")
     args = p.parse_args()
     if args.brut < 0:
@@ -35,8 +37,21 @@ def to_dict(brut, cadre):
     }
 
 
+def to_csv(d):
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["name", "amount"])
+    for c in d["cotisations"]:
+        w.writerow([c["name"], c["amount"]])
+    w.writerow(["TOTAL", d["total"]])
+    w.writerow(["NET",   d["net"]])
+    return buf.getvalue()
+
+
 def main():
     args = parse_args()
+    d = to_dict(args.brut, args.cadre) if args.format in ("json", "csv") else None
+
     if args.format == "text":
         print(payslip.render(args.brut, cadre=args.cadre))
     elif args.format == "html":
@@ -45,7 +60,9 @@ def main():
         payslip.render_pdf(args.brut, args.out, cadre=args.cadre)
         print("saved", args.out)
     elif args.format == "json":
-        print(json.dumps(to_dict(args.brut, args.cadre), indent=2, ensure_ascii=False))
+        print(json.dumps(d, indent=2, ensure_ascii=False))
+    elif args.format == "csv":
+        print(to_csv(d), end="")
 
 
 if __name__ == "__main__":
