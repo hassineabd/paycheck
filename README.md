@@ -40,3 +40,10 @@ python -m paycheck 3000 --format html > payslip.html
 # pdf
 python -m paycheck 3000 --format pdf --out payslip.pdf
 ```
+
+## output formats
+- `text` (default): aligned table, easy to paste in email
+- `html`: styled, printable
+- `pdf`: via weasyprint
+- `json`: machine-readable, useful for integration
+- `csv`: spreadsheet-friendly
