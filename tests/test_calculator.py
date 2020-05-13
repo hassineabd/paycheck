@@ -69,3 +69,15 @@ def test_prevoyance_t2_only_above_pmss():
     extras_high = dict(cadre_extras(5000))
     assert extras_low["Prevoyance T2"] == 0
     assert extras_high["Prevoyance T2"] > 0
+
+
+def test_projection_5_years_growing():
+    from paycheck.projection import project
+    rows = project(3000, raise_pct=0.02, years=5)
+    assert len(rows) == 5
+    # brut should grow each year
+    bruts = [r["brut_monthly"] for r in rows]
+    assert bruts == sorted(bruts)
+    # year labels
+    assert rows[0]["year"] == 2020
+    assert rows[-1]["year"] == 2024
