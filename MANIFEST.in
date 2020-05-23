@@ -1,0 +1,4 @@
+include README.md
+include data/*.json
+include data/README.md
+recursive-include paycheck/templates *.html
