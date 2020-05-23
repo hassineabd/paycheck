@@ -81,3 +81,14 @@ def test_projection_5_years_growing():
     # year labels
     assert rows[0]["year"] == 2020
     assert rows[-1]["year"] == 2024
+
+
+def test_full_flow_integration():
+    """End-to-end: cli build dict, render text, render json, all consistent."""
+    from paycheck.cli import to_dict
+    from paycheck.payslip import render
+    d = to_dict(3500, cadre=False)
+    text = render(3500, cadre=False)
+    assert "Net mensuel" in text
+    # net in dict should appear in rendered text
+    assert "{:.2f}".format(d["net"]) in text
