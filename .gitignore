@@ -1,9 +1,15 @@
 __pycache__/
 *.pyc
 *.pyo
+*.pyd
 .venv/
 venv/
 .DS_Store
 .idea/
 .vscode/
 *.egg-info/
+build/
+dist/
+.pytest_cache/
+htmlcov/
+.coverage
