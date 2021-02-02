@@ -1,0 +1,12 @@
+{
+  "year": 2021,
+  "version": 1,
+  "ir_brackets": [
+    {"upto": 10084, "rate": 0.0},
+    {"upto": 25710, "rate": 0.11},
+    {"upto": 73516, "rate": 0.30},
+    {"upto": 158122, "rate": 0.41},
+    {"upto": null,  "rate": 0.45}
+  ],
+  "pmss_monthly": 3428
+}
