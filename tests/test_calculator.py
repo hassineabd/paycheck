@@ -92,3 +92,8 @@ def test_full_flow_integration():
     assert "Net mensuel" in text
     # net in dict should appear in rendered text
     assert "{:.2f}".format(d["net"]) in text
+
+
+def test_pmss_2021_unchanged_from_2020():
+    from paycheck.tax_brackets import load
+    assert load(2020)["pmss_monthly"] == load(2021)["pmss_monthly"] == 3428
