@@ -1,29 +1,33 @@
 """Cotisations sociales (employee side) - registry pattern."""
 
-PMSS_2020 = 3428
+from paycheck.tax_brackets import load
 
 
 class Cotisation:
     def __init__(self, name, rate, assiette_func=None, deductible=False):
         self.name = name
         self.rate = rate
-        self.assiette_func = assiette_func or (lambda brut: brut)
+        self.assiette_func = assiette_func or (lambda brut, year: brut)
         self.deductible = deductible
 
-    def amount(self, brut):
-        return round(self.assiette_func(brut) * self.rate, 2)
+    def amount(self, brut, year=2020):
+        return round(self.assiette_func(brut, year) * self.rate, 2)
 
 
-def _assiette_csg(brut):
+def _pmss(year):
+    return load(year)["pmss_monthly"]
+
+
+def _assiette_csg(brut, year):
     return brut * 0.9825
 
 
-def _capped_pmss(brut):
-    return min(brut, PMSS_2020)
+def _capped_pmss(brut, year):
+    return min(brut, _pmss(year))
 
 
-def _t2_pmss(brut):
-    return max(0, min(brut, 8 * PMSS_2020) - PMSS_2020)
+def _t2_pmss(brut, year):
+    return max(0, min(brut, 8 * _pmss(year)) - _pmss(year))
 
 
 REGISTRY = [
@@ -39,17 +43,16 @@ REGISTRY = [
 ]
 
 
-# ----- Cadre extras -----
 APEC_RATE = 0.00024
 PREVOYANCE_T1_RATE_CADRE = 0.0150
 PREVOYANCE_T2_RATE_CADRE = 0.0150
 
 
-def cadre_extras(brut):
-    apec = round(min(brut, 4 * PMSS_2020) * APEC_RATE, 2)
-    # prev_t1 was double-counted with ARRCO -- only on cadre extra layer
-    prev_t1 = round(min(brut, PMSS_2020) * PREVOYANCE_T1_RATE_CADRE, 2)
-    prev_t2 = round(max(0, min(brut, 4 * PMSS_2020) - PMSS_2020) * PREVOYANCE_T2_RATE_CADRE, 2)
+def cadre_extras(brut, year=2020):
+    pmss = _pmss(year)
+    apec = round(min(brut, 4 * pmss) * APEC_RATE, 2)
+    prev_t1 = round(min(brut, pmss) * PREVOYANCE_T1_RATE_CADRE, 2)
+    prev_t2 = round(max(0, min(brut, 4 * pmss) - pmss) * PREVOYANCE_T2_RATE_CADRE, 2)
     return [
         ("APEC", apec),
         ("Prevoyance T1", prev_t1),
@@ -57,7 +60,6 @@ def cadre_extras(brut):
     ]
 
 
-# ----- Tickets resto / mutuelle -----
 TICKET_RESTO_VALUE_2020 = 8.50
 TICKET_RESTO_EMPLOYER_MAX = 5.55
 MUTUELLE_DEFAULT_MONTHLY = 60.0
@@ -76,9 +78,9 @@ def mutuelle_employee(monthly_total=MUTUELLE_DEFAULT_MONTHLY, employer_share=0.5
     return round(monthly_total * (1 - employer_share), 2)
 
 
-def total(brut):
-    return round(sum(c.amount(brut) for c in REGISTRY), 2)
+def total(brut, year=2020):
+    return round(sum(c.amount(brut, year) for c in REGISTRY), 2)
 
 
-def deductible_total(brut):
-    return round(sum(c.amount(brut) for c in REGISTRY if c.deductible), 2)
+def deductible_total(brut, year=2020):
+    return round(sum(c.amount(brut, year) for c in REGISTRY if c.deductible), 2)
