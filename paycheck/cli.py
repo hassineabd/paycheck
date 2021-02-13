@@ -11,10 +11,11 @@ from paycheck.cotisations import REGISTRY, cadre_extras
 def parse_args():
     p = argparse.ArgumentParser(description="French salary calculator")
     p.add_argument("brut", type=float)
-    p.add_argument("--year", type=int, default=2020)
+    p.add_argument("--year", type=int, default=2021)
     p.add_argument("--cadre", action="store_true")
     p.add_argument("--format", choices=["text", "html", "pdf", "json", "csv"], default="text")
     p.add_argument("--out")
+    p.add_argument("--pas-rate", type=float, help="taux PAS personnalise")
     args = p.parse_args()
     if args.brut < 0:
         p.error("brut must be >= 0")
@@ -23,12 +24,13 @@ def parse_args():
     return args
 
 
-def to_dict(brut, cadre):
-    items = [{"name": c.name, "amount": c.amount(brut)} for c in REGISTRY]
+def to_dict(brut, cadre, year=2021):
+    items = [{"name": c.name, "amount": c.amount(brut, year)} for c in REGISTRY]
     if cadre:
-        items.extend({"name": n, "amount": a} for n, a in cadre_extras(brut))
+        items.extend({"name": n, "amount": a} for n, a in cadre_extras(brut, year))
     total = sum(i["amount"] for i in items)
     return {
+        "year": year,
         "brut": brut,
         "cadre": cadre,
         "cotisations": items,
@@ -50,8 +52,7 @@ def to_csv(d):
 
 def main():
     args = parse_args()
-    d = to_dict(args.brut, args.cadre) if args.format in ("json", "csv") else None
-
+    d = to_dict(args.brut, args.cadre, args.year) if args.format in ("json", "csv") else None
     if args.format == "text":
         print(payslip.render(args.brut, cadre=args.cadre))
     elif args.format == "html":
