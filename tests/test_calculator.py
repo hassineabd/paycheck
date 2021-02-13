@@ -97,3 +97,17 @@ def test_full_flow_integration():
 def test_pmss_2021_unchanged_from_2020():
     from paycheck.tax_brackets import load
     assert load(2020)["pmss_monthly"] == load(2021)["pmss_monthly"] == 3428
+
+
+def test_pas_taux_neutre_low_income():
+    from paycheck.pas import taux_neutre
+    # 1400 net imposable -> 0%
+    assert taux_neutre(1400) == 0.0
+    # 1500 -> bracket 0.013
+    assert taux_neutre(1500) == 0.013
+
+
+def test_pas_taux_personnalise_overrides():
+    from paycheck.pas import amount
+    # personnalise takes priority
+    assert amount(2000, taux_personnalise=0.05) == 100.0
