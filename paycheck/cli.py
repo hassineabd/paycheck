@@ -11,7 +11,8 @@ from paycheck.cotisations import REGISTRY, cadre_extras
 def parse_args():
     p = argparse.ArgumentParser(description="French salary calculator")
     p.add_argument("brut", type=float)
-    p.add_argument("--year", type=int, default=2021)
+    from datetime import date
+    p.add_argument("--year", type=int, default=date.today().year)
     p.add_argument("--cadre", action="store_true")
     p.add_argument("--format", choices=["text", "html", "pdf", "json", "csv"], default="text")
     p.add_argument("--out")
