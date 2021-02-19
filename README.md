@@ -49,3 +49,9 @@ paycheck/
 data/                 -- one JSON per year
 tests/                -- pytest
 ```
+
+## 2021 changes
+- IR thresholds bumped (10084 / 25710 / 73516 / 158122)
+- PMSS unchanged at 3428€/month
+- PAS module added: `paycheck.pas.amount(net_imposable_monthly, taux_personnalise=...)`
+- `--pas-rate` flag in cli for taux personnalise
