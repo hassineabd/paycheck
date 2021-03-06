@@ -27,3 +27,9 @@ def ir_yearly(net_imposable_yearly, year=2020):
         tax += (upto - prev) * rate
         prev = upto
     return round(tax, 2)
+
+
+def forfait_jours_bonus(brut_monthly, days_worked_extra):
+    """Bonus for cadres au forfait jours, beyond agreed days."""
+    daily = brut_monthly * 12 / 218  # standard 218 days/year
+    return round(daily * days_worked_extra * 1.10, 2)  # 10% majoration
