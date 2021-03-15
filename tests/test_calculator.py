@@ -111,3 +111,18 @@ def test_pas_taux_personnalise_overrides():
     from paycheck.pas import amount
     # personnalise takes priority
     assert amount(2000, taux_personnalise=0.05) == 100.0
+
+
+def test_pas_individualise_high_earner_above_foyer():
+    from paycheck.pas import taux_individualise
+    rate_a, rate_b = taux_individualise(brut_a=5000, brut_b=2000, taux_foyer=0.10)
+    assert rate_a > 0.10  # high earner
+    assert rate_b < 0.10  # low earner
+    assert rate_a > rate_b
+
+
+def test_pas_individualise_equal_brut_keeps_foyer_rate():
+    from paycheck.pas import taux_individualise
+    rate_a, rate_b = taux_individualise(brut_a=3000, brut_b=3000, taux_foyer=0.10)
+    assert abs(rate_a - 0.10) < 1e-9
+    assert abs(rate_b - 0.10) < 1e-9
