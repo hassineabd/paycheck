@@ -1,9 +1,9 @@
 """Prelevement a la source (PAS).
 
-Two modes:
-- taux neutre: brackets based on net imposable (default if no rate given)
-- taux personnalise: rate provided by employee from impots.gouv.fr
-- taux individualise: for couples, computed per individual
+Modes:
+- taux_neutre: brackets based on net imposable (default)
+- taux_personnalise: rate provided by employee (from impots.gouv.fr)
+- taux_individualise: for couples, computed per individual based on respective revenue
 """
 
 
@@ -24,19 +24,20 @@ def taux_neutre(net_imposable_monthly, year=2021):
     return 0.20
 
 
+def taux_individualise(brut_a, brut_b, taux_foyer):
+    """Approximation: rate prorated by brut share, capped to 2x for big gaps."""
+    total = brut_a + brut_b
+    if total <= 0:
+        return taux_foyer, taux_foyer
+    share_a = brut_a / total
+    share_b = brut_b / total
+    # individualisation increases the gap: high earner gets above-average rate,
+    # low earner gets below. A simple model: rate * 2 * share, capped.
+    rate_a = min(1.0, taux_foyer * 2 * share_a)
+    rate_b = min(1.0, taux_foyer * 2 * share_b)
+    return rate_a, rate_b
+
+
 def amount(net_imposable_monthly, taux_personnalise=None, year=2021):
     rate = taux_personnalise if taux_personnalise is not None else taux_neutre(net_imposable_monthly, year)
     return round(net_imposable_monthly * rate, 2)
-
-
-# Taux individualise: for couples with separate revenues, each gets a personalized
-# rate based on their share. Useful when one partner earns much more.
-def taux_individualise(brut_a, brut_b, taux_foyer):
-    """Splits the foyer rate based on revenue ratio."""
-    total = brut_a + brut_b
-    if total == 0:
-        return taux_foyer, taux_foyer
-    # very rough split, real formula uses bareme + simulation
-    rate_a = taux_foyer * (brut_a / total) * 2  # placeholder
-    rate_b = taux_foyer * (brut_b / total) * 2
-    return min(rate_a, 1.0), min(rate_b, 1.0)
