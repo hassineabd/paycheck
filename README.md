@@ -55,3 +55,10 @@ tests/                -- pytest
 - PMSS unchanged at 3428€/month
 - PAS module added: `paycheck.pas.amount(net_imposable_monthly, taux_personnalise=...)`
 - `--pas-rate` flag in cli for taux personnalise
+
+## PAS modes
+| mode             | when                                      | api                                                |
+|------------------|-------------------------------------------|----------------------------------------------------|
+| `taux neutre`    | default if employee has no rate           | `pas.taux_neutre(net_mensuel)`                     |
+| `taux personnalise` | rate from impots.gouv.fr               | `pas.amount(net, taux_personnalise=0.052)`         |
+| `taux individualise` | for couples with very different revenues | `pas.taux_individualise(brut_a, brut_b, taux_foyer)` |
