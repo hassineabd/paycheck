@@ -1,4 +1,5 @@
 """Tiny tkinter GUI for the calculator."""
+import threading
 import tkinter as tk
 from tkinter import ttk
 
@@ -23,18 +24,26 @@ def main():
     result = tk.Text(frm, height=12)
     result.grid(row=3, column=0, columnspan=2, sticky="nsew", pady=(8, 0))
 
-    def compute():
+    def compute_async():
         try:
             brut = float(brut_var.get())
         except ValueError:
             result.delete("1.0", tk.END)
             result.insert("1.0", "Brut invalide")
             return
-        d = to_dict(brut, cadre_var.get())
+
+        def worker():
+            d = to_dict(brut, cadre_var.get())
+            # schedule UI update on main thread
+            root.after(0, lambda: _update(d))
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _update(d):
         result.delete("1.0", tk.END)
         result.insert("1.0", "Net: {:.2f} EUR\nCotisations: {:.2f}".format(d["net"], d["total"]))
 
-    ttk.Button(frm, text="Calculer", command=compute).grid(row=2, column=0, columnspan=2, pady=8)
+    ttk.Button(frm, text="Calculer", command=compute_async).grid(row=2, column=0, columnspan=2, pady=8)
     frm.columnconfigure(1, weight=1)
     frm.rowconfigure(3, weight=1)
 
