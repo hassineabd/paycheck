@@ -62,3 +62,9 @@ tests/                -- pytest
 | `taux neutre`    | default if employee has no rate           | `pas.taux_neutre(net_mensuel)`                     |
 | `taux personnalise` | rate from impots.gouv.fr               | `pas.amount(net, taux_personnalise=0.052)`         |
 | `taux individualise` | for couples with very different revenues | `pas.taux_individualise(brut_a, brut_b, taux_foyer)` |
+
+## gui (tkinter)
+```
+python -m paycheck.gui
+```
+![gui](docs/screenshots/gui.png)
