@@ -6,6 +6,7 @@ import json
 
 from paycheck import payslip
 from paycheck.cotisations import REGISTRY, cadre_extras
+from paycheck.core.computation import compute as _compute
 
 
 def parse_args():
@@ -26,6 +27,9 @@ def parse_args():
 
 
 def to_dict(brut, cadre, year=2021):
+    return _compute(brut, cadre, year)
+
+def _to_dict_legacy(brut, cadre, year=2021):
     items = [{"name": c.name, "amount": c.amount(brut, year)} for c in REGISTRY]
     if cadre:
         items.extend({"name": n, "amount": a} for n, a in cadre_extras(brut, year))
