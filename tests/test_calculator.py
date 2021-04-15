@@ -126,3 +126,9 @@ def test_pas_individualise_equal_brut_keeps_foyer_rate():
     rate_a, rate_b = taux_individualise(brut_a=3000, brut_b=3000, taux_foyer=0.10)
     assert abs(rate_a - 0.10) < 1e-9
     assert abs(rate_b - 0.10) < 1e-9
+
+
+def test_core_computation_consistent_with_cli_to_dict():
+    from paycheck.core.computation import compute
+    from paycheck.cli import to_dict
+    assert compute(3000, False, 2021) == to_dict(3000, False, 2021)
