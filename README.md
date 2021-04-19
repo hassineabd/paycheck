@@ -68,3 +68,8 @@ tests/                -- pytest
 python -m paycheck.gui
 ```
 ![gui](docs/screenshots/gui.png)
+
+### gui controls
+- `Brut mensuel` — monthly brut input
+- `Cadre` — toggles cadre extras (APEC, prevoyance)
+- `Calculer` — runs calc in a background thread (no freeze on big simulations)
