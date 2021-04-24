@@ -52,7 +52,10 @@ def main():
         lines.append("Net:   {:.2f}".format(d["net"]))
         result.insert("1.0", "\n".join(lines))
 
-    ttk.Button(frm, text="Calculer", command=compute_async).grid(row=2, column=0, columnspan=2, pady=8)
+    btn_frame = ttk.Frame(frm)
+    btn_frame.grid(row=2, column=0, columnspan=2, pady=8)
+    ttk.Button(btn_frame, text="Calculer", command=compute_async).pack(side=tk.LEFT, padx=4)
+    ttk.Button(btn_frame, text="Copier", command=lambda: _copy_to_clipboard(root, result.get("1.0", tk.END))).pack(side=tk.LEFT, padx=4)
     frm.columnconfigure(1, weight=1)
     frm.rowconfigure(3, weight=1)
 
@@ -61,3 +64,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def _copy_to_clipboard(root, text):
+    root.clipboard_clear()
+    root.clipboard_append(text)
+    root.update()
