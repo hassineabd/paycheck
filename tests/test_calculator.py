@@ -132,3 +132,8 @@ def test_core_computation_consistent_with_cli_to_dict():
     from paycheck.core.computation import compute
     from paycheck.cli import to_dict
     assert compute(3000, False, 2021) == to_dict(3000, False, 2021)
+
+
+def test_pmss_2022_unchanged_at_3428():
+    from paycheck.tax_brackets import load
+    assert load(2022)["pmss_monthly"] == 3428
