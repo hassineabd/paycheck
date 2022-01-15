@@ -137,3 +137,10 @@ def test_core_computation_consistent_with_cli_to_dict():
 def test_pmss_2022_unchanged_at_3428():
     from paycheck.tax_brackets import load
     assert load(2022)["pmss_monthly"] == 3428
+
+
+def test_2022_first_bracket_threshold_bump():
+    from paycheck.tax_brackets import load
+    # 10225 in 2022 vs 10084 in 2021 vs 10064 in 2020
+    assert load(2022)["ir_brackets"][0]["upto"] == 10225
+    assert load(2021)["ir_brackets"][0]["upto"] == 10084
