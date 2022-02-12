@@ -53,3 +53,20 @@ def breakdown():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
+
+
+# Custom encoder so Decimal-like values serialize cleanly (we use float for now,
+# but in case core swaps to Decimal later)
+import decimal
+import json
+from flask.json import JSONEncoder
+
+
+class CustomEncoder(JSONEncoder):
+    def default(self, obj):
+        if isinstance(obj, decimal.Decimal):
+            return float(obj)
+        return super().default(obj)
+
+
+app.json_encoder = CustomEncoder
