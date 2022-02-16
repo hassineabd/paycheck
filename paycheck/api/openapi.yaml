@@ -1,0 +1,37 @@
+openapi: 3.0.0
+info:
+  title: paycheck API
+  version: 0.2.0
+paths:
+  /health:
+    get:
+      summary: Liveness check
+      responses:
+        '200': {description: ok}
+  /years:
+    get:
+      summary: List supported tax years
+      responses:
+        '200': {description: ok}
+  /calc:
+    post:
+      summary: Compute net from brut
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [brut]
+              properties:
+                brut:  {type: number}
+                cadre: {type: boolean}
+                year:  {type: integer}
+      responses:
+        '200': {description: payslip data}
+        '400': {description: bad request}
+  /breakdown:
+    post:
+      summary: Calc + deductible breakdown
+      responses:
+        '200': {description: ok}
