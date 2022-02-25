@@ -73,3 +73,18 @@ python -m paycheck.gui
 - `Brut mensuel` — monthly brut input
 - `Cadre` — toggles cadre extras (APEC, prevoyance)
 - `Calculer` — runs calc in a background thread (no freeze on big simulations)
+
+## API
+```bash
+# local
+python -m paycheck.api.app
+# or via docker
+docker compose up
+
+# query
+curl -X POST http://localhost:5000/calc \
+  -H 'content-type: application/json' \
+  -d '{"brut": 3000, "cadre": false, "year": 2022}'
+```
+
+OpenAPI spec: [paycheck/api/openapi.yaml](paycheck/api/openapi.yaml)
