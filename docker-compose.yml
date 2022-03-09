@@ -10,6 +10,7 @@ services:
       - PYTHONUNBUFFERED=1
     volumes:
       - ./data:/app/data:ro
+      - ./paycheck/templates:/app/paycheck/templates:ro
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
       interval: 30s
