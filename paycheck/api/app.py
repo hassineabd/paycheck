@@ -1,4 +1,5 @@
 """Flask API around the calculator."""
+import decimal
 from flask import Flask, jsonify, request
 
 from paycheck.cli import to_dict
@@ -6,6 +7,14 @@ from paycheck.cotisations import REGISTRY
 from paycheck.tax_brackets import available_years
 
 app = Flask(__name__)
+
+
+# Flask 2.0 deprecated app.json_encoder in favor of JSONProvider; for now just
+# manually convert Decimal in our payloads (we don't use Decimal yet anyway).
+def _to_native(obj):
+    if isinstance(obj, decimal.Decimal):
+        return float(obj)
+    return obj
 
 
 @app.route("/health")
@@ -41,7 +50,6 @@ def calc():
 
 @app.route("/breakdown", methods=["POST"])
 def breakdown():
-    """Same as /calc but groups deductible vs non-deductible."""
     data = request.get_json(force=True)
     brut = float(data["brut"])
     cadre = bool(data.get("cadre", False))
@@ -53,20 +61,3 @@ def breakdown():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
-
-
-# Custom encoder so Decimal-like values serialize cleanly (we use float for now,
-# but in case core swaps to Decimal later)
-import decimal
-import json
-from flask.json import JSONEncoder
-
-
-class CustomEncoder(JSONEncoder):
-    def default(self, obj):
-        if isinstance(obj, decimal.Decimal):
-            return float(obj)
-        return super().default(obj)
-
-
-app.json_encoder = CustomEncoder
