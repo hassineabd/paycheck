@@ -1,0 +1,3 @@
+{ "year": 2022, "brut": 3000, "cadre": false,
+  "cotisations": [{"name": "CSG deductible", "amount": 200.43}],
+  "total": 660, "net": 2340 }
