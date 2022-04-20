@@ -5,6 +5,6 @@ describe("calc flow", () => {
     cy.get("input[type=number]").clear().type("3000");
     cy.contains("Calculer").click();
     cy.wait("@calc");
-    cy.contains("Net").should("be.visible");
+    cy.contains("Net", { timeout: 10000 }).should("be.visible");
   });
 });
