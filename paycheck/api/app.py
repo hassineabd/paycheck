@@ -61,3 +61,14 @@ def breakdown():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
+
+
+# Tiny in-memory cache for /calc -- purges on (brut, cadre, year) key
+_CACHE = {}
+
+
+def _cached_calc(brut, cadre, year):
+    key = (round(brut, 2), bool(cadre), int(year))
+    if key not in _CACHE:
+        _CACHE[key] = to_dict(brut, cadre, year)
+    return _CACHE[key]
