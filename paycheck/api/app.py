@@ -66,6 +66,12 @@ if __name__ == "__main__":
 # Tiny in-memory cache for /calc -- purges on (brut, cadre, year) key
 _CACHE = {}
 
+def _invalidate_year(year):
+    """Clear cache entries for a specific year (call when brackets change)."""
+    global _CACHE
+    _CACHE = {k: v for k, v in _CACHE.items() if k[2] != year}
+
+
 
 def _cached_calc(brut, cadre, year):
     key = (round(brut, 2), bool(cadre), int(year))
