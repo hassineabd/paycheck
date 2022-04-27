@@ -78,3 +78,28 @@ def _cached_calc(brut, cadre, year):
     if key not in _CACHE:
         _CACHE[key] = to_dict(brut, cadre, year)
     return _CACHE[key]
+
+
+from flask import send_file
+from io import BytesIO
+from paycheck import payslip
+
+
+@app.route("/pdf", methods=["POST"])
+def pdf():
+    data = request.get_json(force=True)
+    brut = float(data["brut"])
+    cadre = bool(data.get("cadre", False))
+    buf = BytesIO()
+    # weasyprint needs a path or a stream; write to buf via temp str
+    pdf_bytes = _render_pdf_bytes(brut, cadre)
+    buf.write(pdf_bytes)
+    buf.seek(0)
+    return send_file(buf, mimetype="application/pdf",
+                     as_attachment=True, download_name="paycheck.pdf")
+
+
+def _render_pdf_bytes(brut, cadre):
+    from weasyprint import HTML
+    html = payslip.render_html(brut, cadre=cadre)
+    return HTML(string=html).write_pdf()
