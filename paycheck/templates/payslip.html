@@ -4,15 +4,20 @@
 <meta charset="utf-8">
 <title>Fiche de paie</title>
 <style>
-body { font-family: "DejaVu Sans", Helvetica, Arial, sans-serif; max-width: 600px; margin: 2em auto; }
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 8px 12px; text-align: left; }
-tr.total { font-weight: bold; border-top: 2px solid #000; }
-td.amount { text-align: right; font-variant-numeric: tabular-nums; }
+  /* ensure DejaVu is bundled in the docker image so weasyprint can embed it */
+  @font-face {
+    font-family: "DejaVu Sans";
+    src: local("DejaVu Sans");
+  }
+  body { font-family: "DejaVu Sans", Helvetica, Arial, sans-serif; max-width: 600px; margin: 2em auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 8px 12px; text-align: left; }
+  tr.total { font-weight: bold; border-top: 2px solid #000; }
+  td.amount { text-align: right; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
-<h1>Fiche de paie</h1>
+<h1>Fiche de paie {% if cadre %}(cadre){% endif %}</h1>
 <p>Brut mensuel : <strong>{{ brut }} EUR</strong></p>
 <table>
 {% for c in cotisations %}
@@ -23,5 +28,3 @@ td.amount { text-align: right; font-variant-numeric: tabular-nums; }
 </table>
 </body>
 </html>
-
-<!-- weasyprint needs explicit font fallbacks on linux -->
