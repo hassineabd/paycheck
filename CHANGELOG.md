@@ -16,3 +16,11 @@
 - Initial release: brut to net, IR yearly, payslip text/html/pdf
 - Cotisations: CSG, CRDS, vieillesse, ARRCO, CEG
 - Cadre extras: APEC, prevoyance T1+T2
+
+## [2022.1]
+- Docker / docker-compose
+- Flask REST API + OpenAPI spec
+- React frontend (vite, dark mode, i18n)
+- Cypress e2e
+- GitHub Actions CI
+- Vercel deploy config
