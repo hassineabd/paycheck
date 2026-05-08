@@ -1,5 +1,5 @@
 Jinja2==3.0.3
-weasyprint==54.3
+weasyprint==68.1
 Flask==2.0.3
 
 # dev
