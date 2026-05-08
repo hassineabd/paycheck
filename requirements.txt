@@ -3,4 +3,4 @@ weasyprint==54.3
 Flask==2.0.3
 
 # dev
-pytest==7.0.0
+pytest==9.0.3
